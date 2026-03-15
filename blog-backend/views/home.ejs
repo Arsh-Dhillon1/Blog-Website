@@ -14,9 +14,10 @@
 
     <% posts.forEach(post => { %>
 
-    <h2><%= post.title %></h2>
-    <p><%= post.content  %></p>
-    <p>~<%= post.author %></p>
+    <h2>Title: <%= post.title %></h2>
+    <p>Author: <%= post.author %></p>
+    <p>Date: <%= post.date %></p>
+    <p>Content: <%= post.content  %></p>
     <hr>
 
     <% }) %>
