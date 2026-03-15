@@ -3,8 +3,29 @@ const app = express()
 
 app.set("view engine","ejs")
 
+const posts=[
+    {
+        title:"First Post",
+        content:"This is my first Blog",
+        author:"Arsh",
+        date:"14 March 2025"
+    },
+    {
+        title:"Second Post",
+        content:"Learning Backend is so much fun",
+        author:"Arsh",
+        date:"14 March 2025"
+    },
+    {
+        title:"Third Post",
+        content:"Node and Express are so powerful",
+        author:"Arsh",
+        date:"15 March 2025"
+    }
+]
+
 app.get("/",(req,res)=>{
-    res.render("home")
+    res.render("home",{posts})
 })
 
 app.get("/about",(req,res)=>{
