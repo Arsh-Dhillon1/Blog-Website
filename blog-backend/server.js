@@ -10,12 +10,14 @@ const posts=[
         author:"Arsh",
         date:"14 March 2025"
     },
+
     {
         title:"Second Post",
         content:"Learning Backend is so much fun",
         author:"Arsh",
         date:"14 March 2025"
     },
+
     {
         title:"Third Post",
         content:"Node and Express are so powerful",
@@ -46,7 +48,9 @@ app.post("/posts", (req, res) => {
 
     const newPost = {
         title: req.body.title,
-        content: req.body.content
+        content: req.body.content,
+        author: req.body.author,
+        date: req.body.date
     }
 
     posts.push(newPost)
