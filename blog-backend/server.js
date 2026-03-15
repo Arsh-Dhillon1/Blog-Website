@@ -24,6 +24,8 @@ const posts=[
     }
 ]
 
+app.use(express.urlencoded({ extended: true }))
+
 app.get("/",(req,res)=>{
     res.render("home",{posts})
 })
@@ -36,6 +38,21 @@ app.get("/contact",(req,res)=>{
     res.render("contact")
 })
 
+app.get("/create",(req,res)=>{
+    res.render("create")
+})
+
+app.post("/posts", (req, res) => {
+
+    const newPost = {
+        title: req.body.title,
+        content: req.body.content
+    }
+
+    posts.push(newPost)
+
+    res.redirect("/")
+})
 
 app.listen(3000,()=>{
     console.log("Server running on port 3000")
